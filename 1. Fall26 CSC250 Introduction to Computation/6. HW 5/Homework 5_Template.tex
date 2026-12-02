@@ -1,0 +1,307 @@
+
+
+\documentclass[12pt]{article}         
+\usepackage{fullpage}
+\usepackage[shortlabels]{enumitem}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{ circuitikz }
+\usepackage[normalem]{ulem}
+
+
+\title{250 Homework $\#$5 (Fall  2026)}
+\author{Firstname LastName}
+% \author{Firstname LastName \footnote{Collaborated with Nobody.}}
+%\author{Solution Sketches\footnote{Collaborated with Nobody.}}
+\begin{document}
+\date{}
+\maketitle
+
+ This assignment is due at 11:59 p.m.~on  Monday,  23   November 2026, to 
+be submitted on Gradescope.  Late assignments (with penalty, unless
+excused) will be accepted until
+11:59 p.m. on Tuesday,  24 November   2026, and not after.  Please see
+the syllabus for more details on homework grading and late penalties.
+
+\medskip
+
+When submitting to Gradescope, please do not forget to assign pages to problems.
+
+%\medskip
+
+% All problems, with the exception of the first two and ,  originally come from the textbook. Some of them have been modified.  In case of doubt, the version printed here is the one you should follow.
+
+\bigskip
+
+
+The formatting and submission guidelines are the same for this assignment as for the previous ones.  
+Please see the Canvas Homework page for the complete  guideline details.
+
+
+
+
+\medskip
+
+
+ Many of the problems originally come from the textbook and have their original reference numbers, e.g., 4.4.8, attached.   Many of those  have been modified from the book version. In those cases, you should solve the version given here and not the original one in the book.  
+\newpage
+
+\newpage
+
+\section*{\textbf{Q1. P9.6.8 } [10 pts]}
+
+Because graphs model relationships they are the underlying abstract data structure in many computer applications.  BFS and DFS  impose structure on arbitrary graphs, permitting us to reason about them.  In this problem, you will use the BFS structure to derive an unexpected property of graphs (point (d)).
+
+Let $G$ be an undirected connected graph and  $s,t$ be two vertices on $G.$  Let $T$ be ANY BFS tree of G rooted at $s$. You may use the following notation/facts:
+
+\begin{enumerate}[(i)]
+    \item $d(v)$ denotes   the level (depth) of node $v$ in $T$.  By definition, $d(s)=0.$
+    \item  Recall that an $s$-$t$ path, i.e., a  path from $s$ to $t,$ is a sequence of nodes $v_0,v_2,v_2,\ldots,v_k$ with $v_0=s$, $v_k=t$ and, for every $0 \le i < k,$  $(v_i,v_{i+1})$ is an edge in the graph.
+    \item The  {\em length} of $P$ is $k,$   the number of edges on the path.
+    \item   Fact  from class.  The length of the {\em shortest} path from $s$ to $v$ in $T$ is $d(v).$
+\end{enumerate}
+
+
+For (a) and (b) you must describe both $G_n$ and $P_n$ for all  $n.$
+%In what follows, ``construct a graph $G_n$''  means, for every $n,$ listing the vertices and edges of graph $G_n.$
+
+\medskip
+\hrule 
+\begin{enumerate}[(a)]
+    \item  For every $n\ge 1$ construct a graph $G_n$ with $n+1$ vertices that contains  a simple $s$-$t$ path $P_n$ of length $n,$ satisfying the property that, every vertex on $P_n$ except for $s$ is at depth 1.
+    \item  For every $n\ge 1$ construct a graph $G_n$ with $2n+1$ vertices that contains a simple $s$-$t$ path $P_n$ of length  $2n$  satisfying the property that, for every $i=1,2,3,4,\ldots,n,$  $P_n$  contains exactly 2 vertices at depth $i.$
+       \item Let $P$ be any $s$-$t$ path $v_0,v_2,v_2,\ldots,v_k$. 
+     Prove that, for every $0 \le i \le d(t)$ there exists at least one $j$ satisfying $d(v_j)=i.$\\
+     {\em \small Hint: Use the fact taught in class that, if $(u,v)$ is an edge in $G,$ then $|d(u)-d(v)|\le 1.$} 
+     \item  Let $n$ be the number of vertices in $G$.  Prove that if the {\em shortest path} from $s$ to $t$ in $G$ contains more than  $n/2$  edges,  then there  exists a node $u$, different from $s$ and $t$, such that every path from $s$ to $t$ passes through $u.$
+          {\em \small Hint: Use  part (c).} 
+\end{enumerate}
+\subsection*{\textbf{Solution:}}
+
+\begin{enumerate}[(a)]
+\item 
+\item 
+\item 
+\item 
+\end{enumerate}
+
+
+
+\newpage
+
+\section*{\textbf{Q2. P9.8.7 } [10 pts]}
+Figure 9-15 shows a weighted undirected graph representing driving distances among eight
+cities in the northeastern United States.
+
+\medskip
+
+(a) Carry out a uniform-cost search  (with a closed list, recognizing previously seen nodes) to find the shortest path
+distance to Boston from each city $x$.
+
+  \begin{figure}[h]
+      \centering
+      \includegraphics[width=5in]{9-15.png}
+  \end{figure}
+
+
+Show the steps of your search. That is, at each step show what item has been taken off the priority queue and which items, if any,  are put on. Recall that if an item taken off the priority queue is already on the closed list, you still have to state that it is being taken off, but it is then ignored, i.e., not processed.
+
+{\em Hint: It is not necessary to run seven different UCSs.  It's possible to solve this problem by just running one UCS.  Do you see how?
+}
+
+The notation you should use is that,  when processing node $u$ and putting its neighbor $v$ on the open  list, what should be put on  the list is  the triple
+ $( u, k(v), {\bf v})$, where $k(v)$ is the key associated with node $v$ for that insertion.
+
+ \medskip
+ 
+(b)  After completion also draw the tree routed at Boston that shows, starting from Boston, a shortest driving distance path to every city.
+
+\medskip
+\subsection*{\textbf{Solution:}}
+
+\begin{enumerate}[(a)]
+    \item 
+    \item
+\end{enumerate}
+
+\newpage
+\section*{\textbf{Q3. P9.8.8} [10 pts]}
+ Here is a single-step distance matrix for a weighted directed graph (shown in Figure 9-16) that indicates driving times among six locations in Massachusetts during Friday rush hour. 
+ 
+ The locations are Amherst (Amh), Hadley (Had), North Amherst (NAm), North Hadley (NHa), Northampton (Ntn), and Sunderland (Sun). An entry of -- in the table indicates that there is no edge. (You may ignore the numbers next to each town name in Figure 9-16 – these will be used in Problem 9.9.7.) The rows in  the table are the starting points, the columns are the destinations. So, e.g., getting from $Nam$ to $Amh$ take $19$ units.
+
+ 
+  \begin{figure}[h]
+      \centering
+      \includegraphics[width=1\linewidth]{9-16.png}
+  \end{figure}
+  \begin{figure}[h]
+      \centering
+      \includegraphics[width=0.4\linewidth]{table.png}
+  \end{figure}
+
+  \noindent (a)  Use a uniform-cost search (with a closed list, recognizing previously seen nodes) to determine the fastest driving route from North Amherst to Northampton.
+  %shortest-path distance 
+%  Also, show the associated  path, i.e, through which cities,  that achieves that fastest driving route, 
+
+\medskip
+Show the steps of your search. That is, at each step show what item has been taken off the priority queue and which items, if any,  are put on. Recall that if an item taken off the priority queue is already on the closed list, you still have to state that it is being taken off, but it is then ignored, i.e., not processed.
+
+
+
+The notation you should use is that,  when processing node $u$ and putting its neighbor $v$ on the open  list, what should be put on  the list is  the triple
+ $( u, k(v), {\bf v})$, where $k(v)$ is the key associated with node $v$ for that insertion.
+
+
+\medskip
+\noindent  (b)  Also, show the associated  path, i.e, through which cities,  that achieves that fastest driving route from North Amherst to Northampton and state the driving time required for that path.
+
+
+\subsection*{\textbf{Solution:}}
+\begin{enumerate}[(a)]
+    \item 
+    \item
+\end{enumerate}
+
+
+
+\newpage
+\section*{\textbf{Q4. P9.9.7} [10 pts]}
+
+(a)   Conduct an $A^*$ search (with a closed list, recognizing previously seen nodes) of the weighted directed graph of Problem 9.8.8, with start node North Amherst and goal node Northampton.
+  
+  Use the heuristic function $h$ defined by 
+  % \begin{eqnarray*}
+  %     h(\mbox{Ntn}) &=& 0,\\
+  %     h(\mbox{Had})  &=& 10,\\
+  %     h(\mbox{NHa}) &=& 16,\\
+  %   h(\mbox{Amh})  &=& 18,\\
+  %     h(\mbox{Sun}) &=& 18,\\
+  %      h(\mbox{NAm}) &=& 25.
+  % \end{eqnarray*}
+  $$
+  \begin{array}{lcrclcrclcr}
+       h(\mbox{Ntn}) &=& 0 & \quad &   h(\mbox{Had})  &=& 10 & \quad &  h(\mbox{NHa}) &=& 16 \\
+       h(\mbox{Amh})  &=& 18 &\quad &   h(\mbox{Sun})  &=& 18 & \quad  & h(\mbox{NAm}) &=& 25
+  \end{array}
+  $$
+(This heuristic represents the time needed to drive to Northampton with no traffic.) Figure 9-16 from Q3 explicitly shows this heuristic value for each node, and the driving times are given in a table in Problem 9.8.8 (also in Q3).
+
+\medskip
+
+Show the steps of your search. That is, at each step show what item has been taken off the priority queue and which items are put on.
+
+The notation you should use is that,  when processing node $u$ and putting its neighbor $v$ on the open  list, what should be put on  the list is  the triple
+ $( u, k(v) + h(v), {\bf v})$, where $k(v)$ is the key associated with node $v$ for that insertion.
+
+So, after the first pop, the open list will hold
+$$
+(\mbox{NAm},19 + 18,\mbox{\bf Amh}), (\mbox{NAm},10 + 16,\mbox{\bf NHa}), (\mbox{NAm}, 14+18,\mbox{\bf Sun}).
+$$
+
+
+After completing the search state explicitly what the shortest length path from  North Amherst to  Northampton is and the length of that path.
+
+
+\medskip
+
+
+
+\par\noindent{(b)}
+From the heuristic values we know that,
+without traffic, it was possible to drive from North Amherst to
+Northampton in 25 minutes.  Can we determine, from the given
+information, whether that 25 minute path used the same route that you determined
+in part (a) of this  problem?
+
+Justify your answer.
+If the answer is yes, explain how you derived that.  If the answer is no, a justification would be a possible assignment of driving times without traffic to the edges in the graph from figure 9-16.  Such an
+assignment would need two properties:
+ \begin{itemize}
+     \item The best-path distance from each node to Northampton must be the value given by the heuristic, and
+     \item The best route from North Amherst to Northampton is different
+     from the one you found in part (a).
+ \end{itemize}
+
+
+
+\subsection*{\textbf{Solution:}}
+\begin{enumerate}[(a)]
+    \item 
+    \item
+\end{enumerate}
+
+
+
+
+\newpage
+\section*{\textbf{Q5. P5.1.6} [10 pts]}
+Let $A$ be any finite alphabet. The language $A^{\leq k}$ is defined to be the union $A^0+A^1+. . .+A^k$, the set of all strings over $A$ with length at most $k$. 
+
+{\bf Prove by induction on all naturals $k$ that the languages $(\emptyset^* +A)^k$ and $A^ {\leq k}$ are equal.}
+
+\bigskip
+
+{\em  Notes and comments.
+\begin{enumerate}[(i)]
+\item  We recommend that,  for each $k$, you should separately prove both that $(\emptyset^* +A)^k \subseteq A^ {\leq k}$ and that   $A^ {\leq k} \subseteq   (\emptyset^* +A)^k.$
+\item 
+You may use  without proof the facts that for any languages $A$, $B$, $C$, and $D,$
+ (i)  $A(B+C) = AB + BC$  and $(A+B)C = AB + BC,$  
+ (ii)  if $A \subseteq B$ and $C \subseteq D$ then $A + C \subseteq B +D$ and (iii)  if $B \subseteq C$ then $A \cdot B \subseteq A \cdot C.$
+ \end{enumerate}
+ }
+
+\subsection*{\textbf{Solution:}}
+
+
+
+
+\newpage
+
+\section*{\textbf{Q6. P5.2.4} [10 pts]}
+ Construct a regular expression denoting the language of strings in $\{a, b\}^*$ that have a number of $b$’s that is divisible by 3. \\
+
+ \noindent \textit{Note: For full marks, you must provide a justification as to why your answer is correct (A full proof is not necessary).}
+
+\subsection*{\textbf{Solution:}}
+
+\newpage
+
+
+\section*{\textbf{E.C.  P9.10.10. Parts a-c} [10 pts]}
+
+\textbf{Toads-and-Frogs} is a two-player game\footnote{This game, like several others in this section, comes from the book Winning Ways by Berlekamp, Conway, and Guy.} played on a finite one-dimensional array of squares, each of which may be occupied by a toad ($T$) or a frog ($F$). 
+
+Toads move to the left and frogs move to the right, either by moving into an adjacent vacant square or by jumping over a creature of the other kind into a vacant square. Unlike pegs in the Peg Jumping game, creatures that are jumped over remain in their squares. 
+
+The two players, Left and Right, alternate moves of toads and frogs respectively, until one player is unable to move and loses. For example, with starting position $FFFxxTTT$:\\
+Left must move to $FFFxTxTT$,\\ 
+Right must move to $FFxFTxTT$\\
+and then Left has two possible moves,\\
+\hspace*{.2in} jumping to $FFTFxxTT$ or moving to $FFxFTTxT$.
+
+ \begin{enumerate}[(a)]
+     \item Determine the winner of the game starting at $FFxTT$ under optimal play. (This is easy as no player ever has more than one choice.)
+
+     \item Determine the winner of the game starting at $FFxxTT$ under optimal play. 
+
+     \item Determine the winner of the game starting at $FFxxxTT$ under optimal play.
+ \end{enumerate}
+
+ \noindent\textit{Note: Your solutions must provide justifications as to why they are correct} \\
+ \noindent\textit{Note: Parts a and b are worth 5 points together. Easier} \\
+ \noindent\textit{Note: Part (c) Worth 5 points.  Do NOT try (c) unless you have plenty of spare time.} \\
+
+
+\subsection*{\textbf{Solution:}}
+\begin{enumerate}[(a)]
+     \item 
+     \item 
+     \item 
+\end{enumerate}
+
+\end{document} 

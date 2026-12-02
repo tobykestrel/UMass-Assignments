@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{epstopdf}
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+
+\textwidth = 6.5 in
+\textheight = 9 in
+\oddsidemargin = 0.0 in
+\evensidemargin = 0.0 in
+\topmargin = 0.0 in
+\headheight = 0.0 in
+\headsep = 0.0 in
+\parskip = 0.2in
+\parindent = 0.0in
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+\hspace*{4in} {\bf Names:} \hrulefill
+\begin{center}
+{\Large COMPSCI 250 Discussion \#8: Boolean Expressions}\\
+\vspace*{.4in}
+Group Response Sheet\\
+ Mordecai Golin and Mingda Qiao\\
+24  November  2026\\
+\end{center}
+
+{\bf Writing Exercise:} 
+
+Construct a regular expression for the set $EE$ (``even-even") of strings in $\{a,b\}^*$ that
+have both an even number of $a$'s and an even number of $b$'s.  Justify your
+answer carefully -- explain why your expression generates only even-even strings and
+why it generates {\it all} even-even strings.
+
+Note that all even-even strings have even length, so you may think of the whole string as being
+broken up into two-letter blocks.
+
+Here are some more hints.  You are not required to use them to solve the main
+problem, but they will probably be useful.
+
+
+
+Define the language $EEP$ (``even-even-primitive") of nonempty strings that are in $EE$ and have 
+{\it no proper prefix} in $EE$.  (That is, if $w\in EEP$ and $w=uv$ with both $u$ and $v$ in $EE$,
+then either $u=\lambda$ or $v=\lambda$.)  It turns out that while $EEP$ is harder than $EE$ to describe in English, it has a simpler regular expression.
+
+\begin{itemize}
+\item Explain why $EE=(EEP)^*$.
+\vspace*{1.2in}
+
+\item Which strings of up to six letters are in $EEP$?
+\vfill
+
+\pagebreak
+
+\item Construct a regular expression for $EEP$, and explain why this solves the main problem.
+\end{itemize}
+\end{document}
+

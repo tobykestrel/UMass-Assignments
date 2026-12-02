@@ -1,0 +1,993 @@
+\documentclass[12pt]{article}
+\usepackage{fullpage}
+\usepackage[shortlabels]{enumitem}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage[dvipsnames, svgnames, x11names]{xcolor}
+\usepackage{circuitikz}
+\usepackage[normalem]{ulem}
+
+\title{250 Homework $\#$5 (Fall 2026)}
+\author{Toby Hansen}
+% \author{Firstname LastName \footnote{Collaborated with Nobody.}}
+%\author{Solution Sketches\footnote{Collaborated with Nobody.}}
+\begin{document}
+	\date{Nov 19, 2026}
+	\maketitle
+
+	This assignment is due at 11:59 p.m.~on Monday, 23 November 2026, to be submitted
+	on Gradescope. Late assignments (with penalty, unless excused) will be accepted
+	until 11:59 p.m. on Tuesday, 24 November 2026, and not after. Please see the syllabus
+	for more details on homework grading and late penalties.
+
+	\medskip
+
+	When submitting to Gradescope, please do not forget to assign pages to problems.
+
+	%\medskip
+
+	% All problems, with the exception of the first two and ,  originally come from the textbook. Some of them have been modified.  In case of doubt, the version printed here is the one you should follow.
+
+	\bigskip
+
+	The formatting and submission guidelines are the same for this assignment as
+	for the previous ones. Please see the Canvas Homework page for the complete guideline
+	details.
+
+	\medskip
+
+	Many of the problems originally come from the textbook and have their original
+	reference numbers, e.g., 4.4.8, attached. Many of those have been modified
+	from the book version. In those cases, you should solve the version given here
+	and not the original one in the book.
+	\newpage
+
+	\newpage
+
+	\section*{\textbf{Q1. P9.6.8 } [10 pts]}
+
+	Because graphs model relationships they are the underlying abstract data
+	structure in many computer applications. BFS and DFS impose structure on arbitrary
+	graphs, permitting us to reason about them. In this problem, you will use the
+	BFS structure to derive an unexpected property of graphs (point (d)).
+
+	Let $G$ be an undirected connected graph and $s,t$ be two vertices on $G.$ Let
+	$T$ be ANY BFS tree of G rooted at $s$. You may use the following notation/facts:
+
+	\begin{enumerate}[(i)]
+		\item $d(v)$ denotes the level (depth) of node $v$ in $T$. By definition, $d(
+			s)=0.$
+
+		\item Recall that an $s$-$t$ path, i.e., a path from $s$ to $t,$ is a
+			sequence of nodes $v_{0},v_{2},v_{2},\ldots,v_{k}$ with $v_{0}=s$, $v_{k}=t$
+			and, for every $0 \le i < k,$ $(v_{i},v_{i+1})$ is an edge in the graph.
+
+		\item The {\em length} of $P$ is $k,$ the number of edges on the path.
+
+		\item Fact from class. The length of the {\em shortest} path from $s$ to $v$
+			in $T$ is $d(v).$
+	\end{enumerate}
+
+	For (a) and (b) you must describe both $G_{n}$ and $P_{n}$ for all $n.$
+	%In what follows, ``construct a graph $G_n$''  means, for every $n,$ listing the vertices and edges of graph $G_n.$
+
+	\medskip
+	\hrule
+	\begin{enumerate}[(a)]
+		\item For every $n\ge 1$ construct a graph $G_{n}$ with $n+1$ vertices that contains
+			a simple $s$-$t$ path $P_{n}$ of length $n,$ satisfying the property that,
+			every vertex on $P_{n}$ except for $s$ is at depth 1.
+
+		\item For every $n\ge 1$ construct a graph $G_{n}$ with $2n+1$ vertices that
+			contains a simple $s$-$t$ path $P_{n}$ of length $2n$ satisfying the property
+			that, for every $i=1,2,3,4,\ldots,n,$ $P_{n}$ contains exactly 2 vertices
+			at depth $i.$
+
+		\item Let $P$ be any $s$-$t$ path $v_{0},v_{2},v_{2},\ldots,v_{k}$. Prove
+			that, for every $0 \le i \le d(t)$ there exists at least one $j$ satisfying
+			$d(v_{j})=i.$\\
+			{\em \small Hint: Use the fact taught in class that, if $(u,v)$ is an edge in $G,$ then $|d(u)-d(v)|\le 1.$}
+
+		\item Let $n$ be the number of vertices in $G$. Prove that if the
+			{\em shortest path} from $s$ to $t$ in $G$ contains more than $n/2$ edges,
+			then there exists a node $u$, different from $s$ and $t$, such that every path
+			from $s$ to $t$ passes through $u.$ {\em \small Hint: Use part (c).}
+	\end{enumerate}
+	\subsection*{\textbf{Solution:}}
+
+	\begin{enumerate}[(a)]
+		\item For any $n\ge 1$: \\
+			- Let the set of vertices $V = \{v_{0},v_{1},v_{2},\ldots,v_{n}\}$, where $v
+			_{0}=s$ and $v_{n}=t$, which gives $n+1$ nodes. \\
+			- In the graph $G_{n}$, $s$ will have an edge to every other node in the
+			graph (so every node other than $s$ will have a depth of 1). Also, there
+			will be edges between every node and their "successor" so to speak in $V$:
+			$(v_{1},v_{2}), (v_{2},v_{3}), \ldots,(v_{n-1},v_{n})$. \\
+			- The path $P_{n}=v_{0},v_{1},\ldots,v_{n}$, which will have a length of $n$.
+			\\
+			\\
+			\begin{tikzpicture}[
+				every node/.style={circle, draw, minimum size=7mm, inner sep=1pt}
+			]
+				\node (s) at (0,0) {$s$};
+				% 8 equally spaced nodes around s (starting at 90 deg, going counter-clockwise)
+				\node (v1) at (90:2.4cm) {$1$};
+				\node (v2) at (135:2.4cm) {$2$};
+				\node (v3) at (180:2.4cm) {$3$};
+				\node (v4) at (225:2.4cm) {$4$};
+				\node (v5) at (270:2.4cm) {$5$};
+				\node (v6) at (315:2.4cm) {$6$};
+				\node (v7) at (0:2.4cm) {$7$};
+				\node (t) at (45:2.4cm) {$t$};
+				% Connect all 8 outer nodes to s
+				\foreach \x in {v1,v2,v3,v4,v5,v6,v7,t} { \draw (s) -- (\x); }
+				% Connect path P: s -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> t
+				\draw[very thick, ForestGreen]
+					(s) --
+					(v1) --
+					(v2) --
+					(v3) --
+					(v4) --
+					(v5) --
+					(v6) --
+					(v7) -- (t);
+			\end{tikzpicture}
+
+		\item For any $n\ge 1$: \\
+			- Let the set of vertices $V = \{v_{0},v_{1},v_{2},\ldots,v_{2n}\}$, where
+			$v_{0}=s$ and $v_{2}n=t$, which gives $2n+1$ nodes. \\
+			- In the graph $G_{n}$, $s$ will have an edge to $v_{1}$ and $v_{2}$, and $v
+			_{1}$ will have an edge to $v_{2}$. Then, every remaining pair (since
+			there are an even number of nodes left), in the order they appear in $V$, will
+			be connected to each other AND the PAIR's "predecessor" so to speak in $V$:
+			$(v_{2},v_{3})\&(v_{2},v_{4}), (v_{4},v_{5})\&(v_{4},v_{6})\ldots,(v_{2n-2}
+			,v_{2n-1})\&(v_{2n-2},v_{2n})$. Starting from the furthest pair from $s$ (the
+			pair containing $t$), since each PAIR is connected to either $s$ or
+			another pair that is 1 depth closer to $s$, there is exactly one pair (so
+			two nodes) at each depth.\\
+			- The path $P_{n}=v_{0},v_{1},\ldots,v_{2n}$, which will have a length of
+			$2n$. \\
+			\\
+			\begin{tikzpicture}[
+				every node/.style={circle, draw, minimum size=7mm, inner sep=1pt},
+				scale=1.4
+			]
+				% Triangle 1
+				\node (s) at (0, 0) {$s$};
+				\node (v1) at (0, -1) {$1$};
+				\node (v2) at (1, -1) {$2$};
+				\draw (s) -- (v1) -- (v2) -- (s);
+				% Triangle 2
+				\node (v3) at (1, -2) {$3$};
+				\node (v4) at (2, -2) {$4$};
+				\draw (v2) -- (v3) -- (v4) -- (v2);
+				% Triangle 3
+				\node (v5) at (2, -3) {$5$};
+				\node (v6) at (3, -3) {$6$};
+				\draw (v4) -- (v5) -- (v6) -- (v4);
+				% Triangle 4
+				\node (v7) at (3, -4) {$7$};
+				\node (t) at (4, -4) {$t$};
+				\draw (v6) -- (v7) -- (t) -- (v6);
+				% Connect path P: s -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> t
+				\draw[very thick, ForestGreen]
+					(s) --
+					(v1) --
+					(v2) --
+					(v3) --
+					(v4) --
+					(v5) --
+					(v6) --
+					(v7) -- (t);
+			\end{tikzpicture}
+
+		\item $v_{0} = s$, so $d(v_{0}) = d(s) = 0$. At the end of the path,
+			$v_{k} = t$, so $d(v_{k}) = d(t)$. For every other step in $P$, $(v_{r}, v_{r+1}
+			)$ where $r$ is a natural ($0 \le r < k$) is an edge in $G$, so the
+			absolute maximum difference between their depths can't exceed $1$ since
+			$|d(v_{r}) - d(v_{r+1})| \le 1$. Since the nodes' depths along $P$ cannot
+			skip integers between $0$ and $d(t)$, for every $0 \le i \le d(t)$, there
+			exists at least one index $j$ such that $d(v_{j}) = i$.
+
+		\item Since $d(t)$ is the depth of the shortest $s$-$t$ path in $G$, it is
+			given that $d(t) > n/2$. For each integer $i$ where $0 \le i \le d(t)$,
+			let $L_{i}$ be the set of nodes in the BFS tree of $G$ at depth $i$. Since
+			$s \in L_{0}$ and $t \in L_{d(t)}$, $|L_{0}| \ge 1$ and $|L_{d(t)}| \ge 1$.
+			Suppose for the sake of contradiction that every $L_{i}$ for $0<i<d(t)$ contains
+			at least $2$ vertices (that is to say, there is NOT a single node $u$ that
+			EVERY $s$-$t$ path must pass through). Then $n$ must be at LEAST $2d(t)$ (since
+			$2(d(t)-1) + 2$ where the plus 2 represents the start node and goal node) which
+			implies $d(t) \le n/2$, contradicting the given that $d(t) > n/2$. Therefore,
+			there exists some depth $i$ where $0<i< d(t)$ such that $|L_{i}| = 1$ to
+			allow $d(t)>n/2$. Let $u$ be the unique vertex in $L_{i}$, so $d(u) = i$. Because
+			$0<i<d(t)$, $u \neq s$ (since $d(s) = 0$) and $u \neq t$ (since $d(t)>i$).
+			Finally, by part (c), every path from $s$ to $t$ contains at least one vertex
+			at depth $i$, and since $u$ is the only vertex at depth $i$, every path from
+			$s$ to $t$ must pass through $u$.
+	\end{enumerate}
+
+	\newpage
+
+	\section*{\textbf{Q2. P9.8.7 } [10 pts]}
+	Figure 9-15 shows a weighted undirected graph representing driving distances
+	among eight cities in the northeastern United States.
+
+	\medskip
+
+	(a) Carry out a uniform-cost search (with a closed list, recognizing previously
+	seen nodes) to find the shortest path distance to Boston from each city $x$.
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=5in]{9-15.png}
+	\end{figure}
+
+	Show the steps of your search. That is, at each step show what item has been taken
+	off the priority queue and which items, if any, are put on. Recall that if an
+	item taken off the priority queue is already on the closed list, you still have
+	to state that it is being taken off, but it is then ignored, i.e., not processed.
+
+	{\em Hint: It is not necessary to run seven different UCSs. It's possible to solve this problem by just running one UCS. Do you see how? }
+
+	The notation you should use is that, when processing node $u$ and putting its neighbor
+	$v$ on the open list, what should be put on the list is the triple
+	$( u, k(v),{\bf v})$, where $k(v)$ is the key associated with node $v$ for that
+	insertion.
+
+	\medskip
+
+	(b) After completion also draw the tree routed at Boston that shows, starting from
+	Boston, a shortest driving distance path to every city.
+
+	\medskip
+	\subsection*{\textbf{Solution:}}
+
+	\begin{enumerate}[(a)]
+		\item Instead of seven different Uniform Cost Searches, just one starting
+			from Boston will give the Shortest Distance (SD) to the seven cities as
+			they are put on the closed list.
+
+			\begin{enumerate}[1.]
+				\item Push $(\text{None}, 0, \text{Boston})$.
+
+				\item Pop $(\text{None}, 0, \text{Boston})$, add $\text{Boston}$ to CL ($\text{SD}
+					=0$).
+
+				\item Push $(\text{Boston}, 51, \text{Providence})$,
+					$(\text{Boston}, 68, \text{Concord})$, $(\text{Boston}, 95, \text{Amherst}
+					)$, $(\text{Boston}, 102, \text{Hartford})$, $(\text{Boston}, 166, \text{Augusta}
+					)$.
+
+				\item Pop $(\text{Boston}, 51, \text{Providence})$, add
+					$\text{Providence}$ to CL ($\text{SD}=51$).
+
+				\item Push $(\text{Providence}, 125, \text{Hartford})$.
+
+				\item Pop $(\text{Boston}, 68, \text{Concord})$, add $\text{Concord}$ to
+					CL ($\text{SD}=68$).
+
+				\item Push $(\text{Concord}, 165, \text{Amherst})$,
+					$(\text{Concord}, 185, \text{Montpelier})$, $(\text{Concord}, 231, \text{Augusta}
+					)$.
+
+				\item Pop $(\text{Boston}, 95, \text{Amherst})$, add $\text{Amherst}$ to
+					CL ($\text{SD}=95$).
+
+				\item Push $(\text{Amherst}, 148, \text{Hartford})$,
+					$(\text{Amherst}, 196, \text{Albany})$, $(\text{Amherst}, 248, \text{Montpelier}
+					)$.
+
+				\item Pop $(\text{Boston}, 102, \text{Hartford})$, add $\text{Hartford}$
+					to CL ($\text{SD}=102$).
+
+				\item Push $(\text{Hartford}, 215, \text{Albany})$.
+
+				\item Pop $(\text{Providence}, 125, \text{Hartford})$, Hartford already
+					in CL; ignore.
+
+				\item Pop $(\text{Amherst}, 148, \text{Hartford})$, Hartford already in
+					CL; ignore.
+
+				\item Pop $(\text{Concord}, 165, \text{Amherst})$, Amherst already in CL;
+					ignore.
+
+				\item Pop $(\text{Boston}, 166, \text{Augusta})$, add $\text{Augusta}$
+					to CL ($\text{SD}=166$).
+
+				\item Push $(\text{Augusta}, 346, \text{Montpelier})$.
+
+				\item Pop $(\text{Concord}, 185, \text{Montpelier})$, add
+					$\text{Montpelier}$ to CL ($\text{SD}=185$).
+
+				\item Push $(\text{Montpelier}, 343, \text{Albany})$.
+
+				\item Pop $(\text{Amherst}, 196, \text{Albany})$, add $\text{Albany}$ to
+					CL ($\text{SD}=196$).
+
+				\item Pop $(\text{Hartford}, 215, \text{Albany})$, Albany already in CL;
+					ignore.
+
+				\item Pop $(\text{Concord}, 231, \text{Augusta})$, Augusta already in CL;
+					ignore.
+
+				\item Pop $(\text{Amherst}, 248, \text{Montpelier})$, Montpelier already
+					in CL; ignore.
+
+				\item Pop $(\text{Montpelier}, 343, \text{Albany})$, Albany already in
+					CL; ignore.
+
+				\item Pop $(\text{Augusta}, 346, \text{Montpelier})$, Montpelier already
+					in CL; ignore.
+			\end{enumerate}
+
+			Shortest Distances (SD) to Boston: Providence: $51$, Concord: $68$,
+			Amherst: $95$, Hartford: $102$, Augusta: $166$, Montpelier: $185$, Albany:
+			$196$.
+			\usetikzlibrary{calc}
+
+		\item
+			\begin{tikzpicture}[
+				every node/.style={font=\sffamily\small},
+				city/.style={circle, draw=black, fill=white, thick, minimum size=7mm, inner sep=1pt},
+				edgegray/.style={gray!45, line width=1.2pt},
+				legline/.style={line width=2.2pt}
+			]
+				% Coordinates for cities
+				\coordinate (Mtp) at (1.0, 7.0);
+				\coordinate (Aug) at (6.0, 7.0);
+				\coordinate (Con) at (4.0, 4.0);
+				\coordinate (Alb) at (0.0, 2.0);
+				\coordinate (Amh) at (3.0, 2.0);
+				\coordinate (Bos) at (6.0, 2.0);
+				\coordinate (Hfd) at (3.0, 0.0);
+				\coordinate (Prv) at (6.0, 0.0);
+
+				% Base graph edges in gray with weights
+				\draw[edgegray] (Mtp) -- node[right, black] {117} (Con);
+				\draw[edgegray] (Aug) -- node[right, black] {166} (Bos);
+				\draw[edgegray] (Con) -- node[above right=2pt, black] {68} (Bos);
+				\draw[edgegray] (Alb) -- node[above, black] {101} (Amh);
+				\draw[edgegray] (Amh) -- node[above=3pt, black] {95} (Bos);
+				\draw[edgegray] (Hfd) -- node[above left, black] {102} (Bos);
+				\draw[edgegray] (Bos) -- node[right, black] {51} (Prv);
+
+				% 1. Providence (51): Boston -> Providence
+				\draw[red, line width=2pt] (Bos) -- (Prv);
+
+				% 2 & 6. Shared edge Boston <-> Concord: Concord (blue) & Montpelier (violet) side by side
+				\draw[blue, line width=2pt]
+					($(Bos)!2pt!90:(Con)$) -- ($(Con)!2pt!-90:(Bos)$);
+				\draw[violet, line width=2pt]
+					($(Bos)!2pt!-90:(Con)$) --
+					($(Con)!2pt!90:(Bos)$) -- (Mtp);
+
+				% 3 & 7. Shared edge Boston <-> Amherst: Amherst (brown) & Albany (green) side by side
+				\draw[brown, line width=2pt]
+					($(Bos)!2pt!-90:(Amh)$) -- ($(Amh)!2pt!90:(Bos)$);
+				\draw[green!60!black, line width=2pt]
+					($(Bos)!2pt!90:(Amh)$) --
+					($(Amh)!2pt!-90:(Bos)$) -- (Alb);
+
+				% 4. Hartford (102): Boston -> Hartford
+				\draw[orange, line width=2pt] (Bos) -- (Hfd);
+
+				% 5. Augusta (166): Boston -> Augusta
+				\draw[magenta, line width=2pt] (Bos) -- (Aug);
+
+				% Draw city nodes on top of lines
+				\node[city] (Montpelier) at (Mtp) {Mtp};
+				\node[city] (Augusta) at (Aug) {Aug};
+				\node[city] (Concord) at (Con) {Con};
+				\node[city] (Albany) at (Alb) {Alb};
+				\node[city] (Amherst) at (Amh) {Amh};
+				\node[city] (Boston) at (Bos) {Bos};
+				\node[city] (Hartford) at (Hfd) {Hfd};
+				\node[city] (Providence) at (Prv) {Prv};
+
+				% Full city labels
+				\node[above=2pt] at (Montpelier.north) {Montpelier};
+				\node[above=2pt] at (Augusta.north) {Augusta};
+				\node[right=2pt] at (Concord.east) {Concord};
+				\node[left=2pt] at (Albany.west) {Albany};
+				\node[above=2pt] at (Amherst.north) {Amherst};
+				\node[right=2pt] at (Boston.east) {Boston};
+				\node[below=2pt] at (Hartford.south) {Hartford};
+				\node[below=2pt] at (Providence.south) {Providence};
+
+				% Subway-style legend / key
+				\node[
+					draw,
+					rounded corners,
+					fill=gray!8,
+					anchor=north west,
+					align=left,
+					inner sep=6pt
+				]
+					at
+					(8.2, 6.4)
+					{ \textbf{Shortest Paths from Boston}\\[4pt] \tikz{\draw[red, legline] (0,0) -- (0.55,0);} \ Providence (51)\\[2pt] \tikz{\draw[blue, legline] (0,0) -- (0.55,0);} \ Concord (68)\\[2pt] \tikz{\draw[brown, legline] (0,0) -- (0.55,0);} \ Amherst (95)\\[2pt] \tikz{\draw[orange, legline] (0,0) -- (0.55,0);} \ Hartford (102)\\[2pt] \tikz{\draw[magenta, legline] (0,0) -- (0.55,0);} \ Augusta (166)\\[2pt] \tikz{\draw[violet, legline] (0,0) -- (0.55,0);} \ Montpelier (185)\\[2pt] \tikz{\draw[green!60!black, legline] (0,0) -- (0.55,0);} \ Albany (196) };
+			\end{tikzpicture}
+	\end{enumerate}
+
+	\newpage
+	\section*{\textbf{Q3. P9.8.8} [10 pts]}
+	Here is a single-step distance matrix for a weighted directed graph (shown in Figure
+	9-16) that indicates driving times among six locations in Massachusetts during
+	Friday rush hour.
+
+	The locations are Amherst (Amh), Hadley (Had), North Amherst (NAm), North Hadley
+	(NHa), Northampton (Ntn), and Sunderland (Sun). An entry of -- in the table indicates
+	that there is no edge. (You may ignore the numbers next to each town name in Figure
+	9-16 – these will be used in Problem 9.9.7.) The rows in the table are the
+	starting points, the columns are the destinations. So, e.g., getting from $Nam$
+	to $Amh$ take $19$ units.
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=1\linewidth]{9-16.png}
+	\end{figure}
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.4\linewidth]{table.png}
+	\end{figure}
+
+	\noindent
+	(a) Use a uniform-cost search (with a closed list, recognizing previously seen
+	nodes) to determine the fastest driving route from North Amherst to Northampton.
+	%shortest-path distance
+	%  Also, show the associated  path, i.e, through which cities,  that achieves that fastest driving route,
+
+	\medskip
+	Show the steps of your search. That is, at each step show what item has been taken
+	off the priority queue and which items, if any, are put on. Recall that if an
+	item taken off the priority queue is already on the closed list, you still have
+	to state that it is being taken off, but it is then ignored, i.e., not processed.
+
+	The notation you should use is that, when processing node $u$ and putting its
+	neighbor $v$ on the open list, what should be put on the list is the triple $(
+	u, k(v),{\bf v})$, where $k(v)$ is the key associated with node $v$ for that
+	insertion.
+
+	\medskip
+	\noindent
+	(b) Also, show the associated path, i.e, through which cities, that achieves
+	that fastest driving route from North Amherst to Northampton and state the
+	driving time required for that path.
+
+	\subsection*{\textbf{Solution:}}
+	\begin{enumerate}[(a)]
+		\item
+			\begin{enumerate}[1.]
+				\item Push $(\text{None}, 0, \text{NAm})$.
+
+				\item Pop $(\text{None}, 0, \text{NAm})$, add $\text{NAm}$ to CL ($\text{SD}
+					=0$).
+
+				\item Push $(\text{NAm}, 19, \text{Amh})$,
+					$(\text{NAm}, 10, \text{NHa})$, $(\text{NAm}, 14, \text{Sun})$.
+
+				\item Pop $(\text{NAm}, 10, \text{NHa})$, add $\text{NHa}$ to CL ($\text{SD}
+					=10$).
+
+				\item Push $(\text{NHa}, 20, \text{Had})$,
+					$(\text{NHa}, 22, \text{Sun})$.
+
+				\item Pop $(\text{NAm}, 14, \text{Sun})$, add $\text{Sun}$ to CL ($\text{SD}
+					=14$).
+
+				\item Push $(\text{Sun}, 36, \text{Ntn})$.
+
+				\item Pop $(\text{NAm}, 19, \text{Amh})$, add $\text{Amh}$ to CL ($\text{SD}
+					=19$).
+
+				\item Push $(\text{Amh}, 34, \text{Had})$.
+
+				\item Pop $(\text{NHa}, 20, \text{Had})$, add $\text{Had}$ to CL ($\text{SD}
+					=20$).
+
+				\item Push $(\text{Had}, 50, \text{Ntn})$.
+
+				\item Pop $(\text{NHa}, 22, \text{Sun})$, Sun already in CL; ignore.
+
+				\item Pop $(\text{Amh}, 34, \text{Had})$, Had already in CL; ignore.
+
+				\item Pop $(\text{Sun}, 36, \text{Ntn})$, add $\text{Ntn}$ to CL ($\text{SD}
+					=36$). Goal reached; terminate search.
+			\end{enumerate}
+
+		\item The fastest driving route from North Amherst to Northampton is through
+			Sunderland with a total driving time of \textbf{36} ($14 + 22 = 36$).
+
+			\begin{center}
+				\begin{tikzpicture}[
+					every node/.style={font=\sffamily\small},
+					town/.style={circle, draw=black, fill=white, thick, minimum size=8.5mm, inner sep=1pt},
+					edgegray/.style={->, >=stealth, gray!55, line width=1.1pt},
+					optroute/.style={->, >=stealth, green!65!black, line width=2.2pt}
+				]
+					% Node positions
+					\node[town] (Sun) at (0.0, 4.0) {Sun};
+					\node[town] (NHa) at (3.0, 2.0) {NHa};
+					\node[town] (NAm) at (6.0, 4.0) {NAm};
+					\node[town] (Had) at (3.0, 0.0) {Had};
+					\node[town] (Amh) at (6.0, 0.0) {Amh};
+					\node[town] (Ntn) at (0.0, 0.0) {Ntn};
+
+					% Directed edges from the distance matrix
+					\draw[edgegray, bend left=10] (Amh) to node[below, black] {15} (Had);
+					\draw[edgegray, bend left=10] (Amh) to node[left, black] {15} (NAm);
+
+					\draw[edgegray, bend left=10] (Had) to node[above, black] {12} (Amh);
+					\draw[edgegray, bend left=10] (Had) to node[left, black] {8} (NHa);
+					\draw[edgegray, bend left=10]
+						(Had) to
+						node[below left, black] {30}
+						(Ntn);
+
+					\draw[edgegray, bend left=10] (NAm) to node[right, black] {19} (Amh);
+					\draw[edgegray, bend left=10] (NAm) to node[below, black] {10} (NHa);
+					\draw[optroute, bend right=10]
+						(NAm) to
+						node[above, black] {\textbf{14}}
+						(Sun);
+
+					\draw[edgegray, bend left=10] (NHa) to node[right, black] {10} (Had);
+					\draw[edgegray, bend left=10] (NHa) to node[above, black] {9} (NAm);
+					\draw[edgegray, bend left=10] (NHa) to node[left, black] {12} (Sun);
+
+					\draw[edgegray, bend left=10] (Ntn) to node[above, black] {15} (Had);
+					\draw[edgegray, bend right=10] (Ntn) to node[right, black] {20} (Sun);
+
+					\draw[edgegray, bend right=5] (Sun) to node[below, black] {11} (NAm);
+					\draw[edgegray, bend left=10] (Sun) to node[right, black] {12} (NHa);
+					\draw[optroute, bend right=10]
+						(Sun) to
+						node[above left, black] {\textbf{22}}
+						(Ntn);
+				\end{tikzpicture}
+			\end{center}
+	\end{enumerate}
+
+	\newpage
+	\section*{\textbf{Q4. P9.9.7} [10 pts]}
+
+	(a) Conduct an $A^{*}$ search (with a closed list, recognizing previously seen
+	nodes) of the weighted directed graph of Problem 9.8.8, with start node North Amherst
+	and goal node Northampton.
+
+	Use the heuristic function $h$ defined by
+	% \begin{eqnarray*}
+	%     h(\mbox{Ntn}) &=& 0,\\
+	%     h(\mbox{Had})  &=& 10,\\
+	%     h(\mbox{NHa}) &=& 16,\\
+	%   h(\mbox{Amh})  &=& 18,\\
+	%     h(\mbox{Sun}) &=& 18,\\
+	%      h(\mbox{NAm}) &=& 25.
+	% \end{eqnarray*}
+	\[
+		\begin{array}{lcrclcrclcr}
+			h(\mbox{Ntn}) & = & 0  & \quad & h(\mbox{Had}) & = & 10 & \quad & h(\mbox{NHa}) & = & 16 \\
+			h(\mbox{Amh}) & = & 18 & \quad & h(\mbox{Sun}) & = & 18 & \quad & h(\mbox{NAm}) & = & 25
+		\end{array}
+	\]
+	(This heuristic represents the time needed to drive to Northampton with no
+	traffic.) Figure 9-16 from Q3 explicitly shows this heuristic value for each
+	node, and the driving times are given in a table in Problem 9.8.8 (also in Q3).
+
+	\medskip
+
+	Show the steps of your search. That is, at each step show what item has been taken
+	off the priority queue and which items are put on.
+
+	The notation you should use is that, when processing node $u$ and putting its
+	neighbor $v$ on the open list, what should be put on the list is the triple $(
+	u, k(v) + h(v),{\bf v})$, where $k(v)$ is the key associated with node $v$ for
+	that insertion.
+
+	So, after the first pop, the open list will hold
+	\[
+		(\mbox{NAm},19 + 18,\mbox{\bf Amh}), (\mbox{NAm},10 + 16,\mbox{\bf NHa}), (\mbox{NAm}
+		, 14+18,\mbox{\bf Sun}).
+	\]
+
+	After completing the search state explicitly what the shortest length path from
+	North Amherst to Northampton is and the length of that path.
+
+	\medskip
+
+	\par
+	\noindent
+	{(b)} From the heuristic values we know that, without traffic, it was possible
+	to drive from North Amherst to Northampton in 25 minutes. Can we determine,
+	from the given information, whether that 25 minute path used the same route that
+	you determined in part (a) of this problem?
+
+	Justify your answer. If the answer is yes, explain how you derived that. If
+	the answer is no, a justification would be a possible assignment of driving times
+	without traffic to the edges in the graph from figure 9-16. Such an assignment
+	would need two properties:
+	\begin{itemize}
+		\item The best-path distance from each node to Northampton must be the value
+			given by the heuristic, and
+
+		\item The best route from North Amherst to Northampton is different from the
+			one you found in part (a).
+	\end{itemize}
+
+	\subsection*{\textbf{Solution:}}
+	\begin{enumerate}[(a)]
+		\item
+			\begin{enumerate}[1.]
+				\item Push $(\text{None},{\scriptstyle0+25=}25, \text{NAm})$.
+
+				\item Pop $(\text{None}, 25, \text{NAm})$, add $\text{NAm}$ to CL ($g=0$).
+
+				\item Push $(\text{NAm},{\scriptstyle19+18=}37, \text{Amh})$,
+					$(\text{NAm},{\scriptstyle10+16}=26, \text{NHa})$, $(\text{NAm},{\scriptstyle14+18}
+					=32, \text{Sun})$.
+
+				\item Pop $(\text{NAm}, 26, \text{NHa})$, add $\text{NHa}$ to CL ($g=10$).
+
+				\item Push $(\text{NHa},{\scriptstyle20+10}=30, \text{Had})$,
+					$(\text{NHa},{\scriptstyle22+18=}40, \text{Sun})$.
+
+				\item Pop $(\text{NHa}, 30, \text{Had})$, add $\text{Had}$ to CL ($g=20$).
+
+				\item Push $(\text{Had},{\scriptstyle32+18=}50, \text{Amh})$,
+					$(\text{Had},{\scriptstyle50+0=}50, \text{Ntn})$.
+
+				\item Pop $(\text{NAm}, 32, \text{Sun})$, add $\text{Sun}$ to CL ($g=14$).
+
+				\item Push $(\text{Sun},{\scriptstyle36+0=}36, \text{Ntn})$.
+
+				\item Pop $(\text{Sun}, 36, \text{Ntn})$, add $\text{Ntn}$ to CL ($g=36$).
+					Goal reached; terminate search.
+			\end{enumerate}
+			The shortest length path from North Amherst to Northampton is through Sunderland
+			with a total driving time of 36 (14+22=36). \\
+			\begin{tikzpicture}[
+				every node/.style={font=\sffamily\small},
+				town/.style={circle, draw=black, fill=white, thick, minimum size=8.5mm, inner sep=1pt},
+				edgegray/.style={->, >=stealth, gray!55, line width=1.1pt},
+				optroute/.style={->, >=stealth, green!65!black, line width=2.2pt}
+			]
+				% Node positions
+				\node[town] (Sun) at (0.0, 4.0) {Sun};
+				\node[town] (NHa) at (3.0, 2.0) {NHa};
+				\node[town] (NAm) at (6.0, 4.0) {NAm};
+				\node[town] (Had) at (3.0, 0.0) {Had};
+				\node[town] (Amh) at (6.0, 0.0) {Amh};
+				\node[town] (Ntn) at (0.0, 0.0) {Ntn};
+
+				% Directed edges from the distance matrix
+				\draw[edgegray, bend left=10] (Amh) to node[below, black] {15} (Had);
+				\draw[edgegray, bend left=10] (Amh) to node[left, black] {15} (NAm);
+
+				\draw[edgegray, bend left=10] (Had) to node[above, black] {12} (Amh);
+				\draw[edgegray, bend left=10] (Had) to node[left, black] {8} (NHa);
+				\draw[edgegray, bend left=10]
+					(Had) to
+					node[below left, black] {30}
+					(Ntn);
+
+				\draw[edgegray, bend left=10] (NAm) to node[right, black] {19} (Amh);
+				\draw[edgegray, bend left=10] (NAm) to node[below, black] {10} (NHa);
+				\draw[optroute, bend right=10]
+					(NAm) to
+					node[above, black] {\textbf{14}}
+					(Sun);
+
+				\draw[edgegray, bend left=10] (NHa) to node[right, black] {10} (Had);
+				\draw[edgegray, bend left=10] (NHa) to node[above, black] {9} (NAm);
+				\draw[edgegray, bend left=10] (NHa) to node[left, black] {12} (Sun);
+
+				\draw[edgegray, bend left=10] (Ntn) to node[above, black] {15} (Had);
+				\draw[edgegray, bend right=10] (Ntn) to node[right, black] {20} (Sun);
+
+				\draw[edgegray, bend right=5] (Sun) to node[below, black] {11} (NAm);
+				\draw[edgegray, bend left=10] (Sun) to node[right, black] {12} (NHa);
+				\draw[optroute, bend right=10]
+					(Sun) to
+					node[above left, black] {\textbf{22}}
+					(Ntn);
+			\end{tikzpicture}
+
+		\item \textbf{No,} we can't determine, from the given information, whether
+			that 25 minute path used the same route that was determined in part (a), since
+			the heuristic values only give the shortest no-traffic travel time from each
+			node to \text{Ntn}, not which edges are what times. The only edges we know
+			for sure are Sun to Ntn (18) and Had to Ntn (10). \\
+
+			A possible assignment of edge times that would make 25 the same path is:
+			\\
+			\begin{center}
+				\begin{tikzpicture}[
+					every node/.style={font=\sffamily\small},
+					town/.style={circle, draw=black, fill=white, thick, minimum size=8.5mm, inner sep=1pt},
+					edgegray/.style={<->, >=stealth, gray!55, line width=1.1pt},
+					optroute/.style={<->, >=stealth, green!65!black, line width=2.2pt}
+				]
+					% Node positions
+					\node[town] (Sun) at (0.0, 4.0) {Sun};
+					\node[town] (NHa) at (3.0, 2.0) {NHa};
+					\node[town] (NAm) at (6.0, 4.0) {NAm};
+					\node[town] (Had) at (3.0, 0.0) {Had};
+					\node[town] (Amh) at (6.0, 0.0) {Amh};
+					\node[town] (Ntn) at (0.0, 0.0) {Ntn};
+
+					% Symmetric edge times (same path as part (a): NAm <-> Sun <-> Ntn = 7 + 18 = 25)
+					\draw[edgegray] (Amh) to node[below, black] {8} (Had);
+					\draw[edgegray] (Amh) to node[right, black] {11} (NAm);
+
+					\draw[edgegray] (Had) to node[left, black] {6} (NHa);
+					\draw[edgegray] (Had) to node[below, black] {10} (Ntn);
+
+					\draw[edgegray] (NAm) to node[above, black] {9} (NHa);
+					\draw[optroute] (NAm) to node[above, black] {7} (Sun);
+
+					\draw[edgegray] (NHa) to node[left, black] {12} (Sun);
+
+					\draw[optroute] (Sun) to node[left, black] {18} (Ntn);
+				\end{tikzpicture}
+			\end{center}
+
+			A possible assignment of edge times that would make 25 a different path is:
+			\\
+			\begin{center}
+				\begin{tikzpicture}[
+					every node/.style={font=\sffamily\small},
+					town/.style={circle, draw=black, fill=white, thick, minimum size=8.5mm, inner sep=1pt},
+					edgegray/.style={<->, >=stealth, gray!55, line width=1.1pt},
+					optroute/.style={<->, >=stealth, green!65!black, line width=2.2pt}
+				]
+					% Node positions
+					\node[town] (Sun) at (0.0, 4.0) {Sun};
+					\node[town] (NHa) at (3.0, 2.0) {NHa};
+					\node[town] (NAm) at (6.0, 4.0) {NAm};
+					\node[town] (Had) at (3.0, 0.0) {Had};
+					\node[town] (Amh) at (6.0, 0.0) {Amh};
+					\node[town] (Ntn) at (0.0, 0.0) {Ntn};
+
+					% Directed edges toward Ntn (different path: NAm -> NHa -> Had -> Ntn = 9 + 6 + 10 = 25)
+					\draw[edgegray] (Amh) to node[below, black] {8} (Had);
+					\draw[edgegray] (Amh) to node[right, black] {11} (NAm);
+
+					\draw[optroute] (Had) to node[left, black] {6} (NHa);
+					\draw[optroute] (Had) to node[below, black] {10} (Ntn);
+
+					\draw[optroute] (NAm) to node[above, black] {9} (NHa);
+					\draw[edgegray] (NAm) to node[above, black] {10} (Sun);
+
+					\draw[edgegray] (NHa) to node[left, black] {12} (Sun);
+
+					\draw[edgegray] (Sun) to node[left, black] {18} (Ntn);
+				\end{tikzpicture}
+			\end{center}
+
+			Since both of these assignments are possible, we CANNOT determine for sure
+			whether or not the 25 is the same shortest path found in part (a).
+	\end{enumerate}
+
+	\newpage
+	\section*{\textbf{Q5. P5.1.6} [10 pts]}
+	Let $A$ be any finite alphabet. The language $A^{\leq k}$ is defined to be the
+	union $A^{0}+A^{1}+. . .+A^{k}$, the set of all strings over $A$ with length
+	at most $k$.
+
+	{\bf Prove by induction on all naturals $k$ that the languages $(\emptyset^{*} +A)^{k}$ and $A^{\leq k}$ are equal.}
+
+	\bigskip
+
+	{\em Notes and comments. \begin{enumerate}[(i)]\item We recommend that, for each $k$, you should separately prove both that $(\emptyset^{*} +A)^{k} \subseteq A^{\leq k}$ and that $A^{\leq k}\subseteq (\emptyset^{*} +A)^{k}.$
+
+	\item You may use without proof the facts that for any languages $A$, $B$, $C$, and $D,$ (i) $A(B+C) = AB + BC$ and $(A+B)C = AB + BC,$ (ii) if $A \subseteq B$ and $C \subseteq D$ then $A + C \subseteq B +D$ and (iii) if $B \subseteq C$ then $A \cdot B \subseteq A \cdot C.$\end{enumerate} }
+
+	\subsection*{\textbf{Solution:}}
+	Ultimately I need to prove that concatenating (either nothing, or something from
+	$A$) $k$ times, can produce any string over $A$ with length at most $k$; put
+	another way, $(\emptyset^{*} + A)^{k} = A^{\leq k}$. \\
+	\textbf{Induction Hypothesis:} Assume that for some natural $k \geq 0$,
+	$(\emptyset^{*} + A)^{k} = A^{\leq k}$. \\
+	\textbf{Base Case ($k=0$):} Concatenating (either nothing, or something from
+	$A$) $0$ times gives the empty string $(\emptyset^{*} + A)^{0} = \{\varepsilon\}
+	= A^{0}$. The only string over $A$ with length at most $0$ is the empty string
+	$A^{\leq 0}= A^{0} = \{\varepsilon\}$. Therefore, the base case holds true for
+	$(\emptyset^{*} + A)^{0} = A^{\leq 0}$. \\
+	\textbf{Inductive Step:} The goal is to show that
+	$(\emptyset^{*} + A)^{k+1}= A^{\leq k+1}$. First, note that
+	$\emptyset^{*} = \{\varepsilon\} = A^{0}$, and for any $i \geq 0$,
+	$A^{i} \{\varepsilon\} = A^{i}$ and $A^{i} A = A^{i+1}$. Using the induction hypothesis
+	and concatenation:
+	\begin{align*}
+		(\emptyset^{*} + A)^{k+1} & = (\emptyset^{*} + A)^{k} (\emptyset^{*} + A)                                     &  & \text{\scriptsize definition of power}                        \\
+		                          & = A^{\leq k}(\emptyset^{*} + A)                                                   &  & \text{\scriptsize induction hypothesis}                       \\
+		                          & = (A^{0} + A^{1} + \dots + A^{k})(\emptyset^{*} + A)                              &  & \text{\scriptsize definition of $A^{\leq k}$}                 \\
+		                          & = (A^{0} + A^{1} + \dots + A^{k})\emptyset^{*} + (A^{0} + A^{1} + \dots + A^{k})A &  & \text{\scriptsize distribute concatenation}                   \\
+		                          & = (A^{0} + A^{1} + \dots + A^{k}) + (A^{0} + A^{1} + \dots + A^{k})A              &  & \text{\scriptsize $\emptyset^{*} = \{\varepsilon\}$ identity} \\
+		                          & = (A^{0} + A^{1} + \dots + A^{k}) + (A^{1} + A^{2} + \dots + A^{k+1})             &  & \text{\scriptsize $A^{i} A = A^{i+1}$}                        \\
+		                          & = A^{0} + A^{1} + \dots + A^{k} + A^{k+1}                                         &  & \text{\scriptsize union}                                      \\
+		                          & = A^{\leq k+1}.                                                                   &  & \text{\scriptsize definition of $A^{\leq k+1}$}
+	\end{align*}
+	Therefore, $(\emptyset^{*} + A)^{k+1}= A^{\leq k+1}$, and by induction, $(\emptyset
+	^{*} + A)^{k} = A^{\leq k}$ for all naturals $k \geq 0$.
+
+	\newpage
+
+	\section*{\textbf{Q6. P5.2.4} [10 pts]}
+	Construct a regular expression denoting the language of strings in
+	$\{a, b\}^{*}$ that have a number of $b$’s that is divisible by 3. \\
+
+	\noindent
+	\textit{Note: For full marks, you must provide a justification as to why your
+	answer is correct (A full proof is not necessary).}
+
+	\subsection*{\textbf{Solution:}}
+	$a^{*}\left(a^{*} b a^{*} b a^{*} b a^{*}\right)^{*}$ \\
+	\\
+	The strings in $\{a, b\}^{*}$ can be viewed as just $b$'s separated by zero or
+	more $a$'s. Because $a$'s do not change the count of $b$'s, an arbitrary
+	amount of $a$'s ($a^{*}$) can be before/between/after $b$'s. Each $a^{*} b a^{*}
+	b a^{*} b a^{*}$ contains exactly 3 $b$'s (and any number of $a$'s). Applying
+	the Kleene star repeats those 3-$b$ substrings zero or more times, producing strings
+	with $0, 3, 6, 9,$ etc total $b$'s.
+
+	\newpage
+
+	\section*{\textbf{E.C. P9.10.10. Parts a-c} [10 pts]}
+
+	\textbf{Toads-and-Frogs} is a two-player game\footnote{This game, like several
+	others in this section, comes from the book Winning Ways by Berlekamp, Conway,
+	and Guy.} played on a finite one-dimensional array of squares, each of which
+	may be occupied by a toad ($T$) or a frog ($F$).
+
+	Toads move to the left and frogs move to the right, either by moving into an adjacent
+	vacant square or by jumping over a creature of the other kind into a vacant square.
+	Unlike pegs in the Peg Jumping game, creatures that are jumped over remain in their
+	squares.
+
+	The two players, Left and Right, alternate moves of toads and frogs respectively,
+	until one player is unable to move and loses. For example, with starting
+	position $FFFxxTTT$:\\
+	Left must move to $FFFxTxTT$,\\
+	Right must move to $FFxFTxTT$\\
+	and then Left has two possible moves,\\
+	\hspace*{.2in} jumping to $FFTFxxTT$ or moving to $FFxFTTxT$.
+
+	\begin{enumerate}[(a)]
+		\item Determine the winner of the game starting at $FFxTT$ under optimal play.
+			(This is easy as no player ever has more than one choice.)
+
+		\item Determine the winner of the game starting at $FFxxTT$ under optimal play.
+
+		\item Determine the winner of the game starting at $FFxxxTT$ under optimal play.
+	\end{enumerate}
+
+	\noindent
+	\textit{Note: Your solutions must provide justifications as to why they are correct}
+	\\
+	\noindent
+	\textit{Note: Parts a and b are worth 5 points together. Easier} \\
+	\noindent
+	\textit{Note: Part (c) Worth 5 points. Do NOT try (c) unless you have plenty
+	of spare time.} \\
+
+	\subsection*{\textbf{Solution:}}
+
+	\begin{enumerate}[(a)]
+		\item Left Wins;
+			$FFxTT \xrightarrow{L}FFTxT \xrightarrow{R}FxTFT \xrightarrow{L}FTxFT \xrightarrow
+			{R}xTFFT \xrightarrow{L}TxFFT$
+			\\
+			Right ($F$) can't move, so Left wins.
+
+		\item Left Wins; $FFxxTT \xrightarrow{L}FFxTxT \xrightarrow{R}FxFTxT$. \\
+			Now Left ($T$) has two options, which play out as follows (Left picks the winning
+			path):
+			\begin{itemize}
+				\item $FxFTxT \xrightarrow{L}FxFTTx \xrightarrow{R}xFFTTx$. \\
+					Left ($T$) can't move so this is a loosing path (they won't choose this
+					way). Instead:
+
+				\item $FxFTxT \xrightarrow{L}FTFxxT \xrightarrow{R}FTxFxT \xrightarrow{L}
+					FTxFTx$. \\
+					Now Right ($F$) has two options, but it doesn't matter which one they pick
+					because they lose either way:
+					\begin{itemize}
+						\item $FTxFTx \xrightarrow{R}xTFFTx \xrightarrow{L}TxFFTx \xrightarrow
+							{R}TxFxTF \xrightarrow{L}TxFTxF \xrightarrow{R}TxxTFF \xrightarrow{L}
+							TxTxFF$. \\
+							Right ($F$) can't move, so Left wins.
+
+						\item $FTxFTx \xrightarrow{R}FTxxTF \xrightarrow{L}FTxTxF \xrightarrow
+							{R}xTFTxF \xrightarrow{L}TxFTxF \xrightarrow{R}TxxTFF \xrightarrow{L}
+							TxTxFF$. \\
+							Right ($F$) can't move, so Left wins.
+					\end{itemize}
+			\end{itemize}
+
+		\item Left Wins; $FFxxxTT \xrightarrow{L}FFxxTxT \xrightarrow{R}FxFxTxT$. \\
+			Now Left ($T$) has two options, which play out as follows (Left picks the winning
+			path):
+			\begin{itemize}
+				\item $FxFxTxT \xrightarrow{L}FxFTxxT$. \\
+					Now Right ($F$) has two options, which play out as follows:
+					\begin{itemize}
+						\item $FxFTxxT \xrightarrow{R}xFFTxxT \xrightarrow{L}xFFTxTx \xrightarrow
+							{R}xFxTFTx \xrightarrow{L}xFTxFTx$. \\
+							Now Right ($F$) has two options:
+							\begin{itemize}
+								\item $xFTxFTx \xrightarrow{R}xxTFFTx \xrightarrow{L}xTxFFTx \xrightarrow
+									{R}xTxFxTF$. \\
+									Now Left ($T$) has two options, which play out as follows (Left
+									wins either way):
+									\begin{itemize}
+										\item $xTxFxTF \xrightarrow{L}TxxFxTF \xrightarrow{R}TxxxFTF
+											\xrightarrow{L}TxxTFxF \xrightarrow{R}TxxTxFF \xrightarrow{L}
+											TxTxxFF$. \\
+											Right ($F$) can't move, so Left wins.
+
+										\item $xTxFxTF \xrightarrow{L}xTxFTxF \xrightarrow{R}xTxxTFF
+											\xrightarrow{R}$. \\
+											Now, Left ($T$) has two options, but regardless of which
+											move they chose, Right ($F$) can't move afterwards, so
+											Left wins.
+									\end{itemize}
+
+								\item $xFTxFTx \xrightarrow{R}xFTxxTF$. \\
+									Now, Left ($T$) has two options, which play out as follows:
+									\begin{itemize}
+										\item $xFTxxTF \xrightarrow{L}xFTxTxF \xrightarrow{R}xxTFTxF
+											\xrightarrow{L}xTxFTxF \xrightarrow{R}xTxxTFF$. \\
+											Now, Left ($T$) has two options, but regardless of which
+											move they chose, Right ($F$) can't move afterwards, so
+											Left wins.
+
+										\item $xFTxxTF \xrightarrow{L}TFxxxTF...$ \\
+											Since Left already has a winning strategy from this decision
+											tree, there's no reason for them to try this way since
+											they're playing optimally.
+									\end{itemize}
+							\end{itemize}
+
+						\item $FxFTxxT \xrightarrow{R}FxxTFxT$. \\
+							Now Left ($T$) has two options, which play out as follows (Left
+							picks the winning path):
+							\begin{itemize}
+								\item $FxxTFxT \xrightarrow{L}FxxTFTx$. \\
+									Now Right ($F$) has two options:
+									\begin{itemize}
+										\item $FxxTFTx \xrightarrow{R}xFxTFTx...$ \\
+											This path was already solved above, and Left wins.
+
+										\item $FxxTFTx \xrightarrow{R}FxxTxTF$. \\
+											Now Left has two options:
+											\begin{itemize}
+												\item $FxxTxTF \xrightarrow{L}FxTxxTF \xrightarrow{R}xFTxxTF$. \\
+													This path was already solved above, and Left wins.
+
+												\item $FxxTxTF \xrightarrow{L}FxxTTxF...$ \\
+													Since Left already has a winning strategy from this decision
+													tree, there's no reason for them to try this way since
+													they're playing optimally.
+											\end{itemize}
+									\end{itemize}
+
+								\item $FxxTFxT \xrightarrow{L}FxTxFxT...$ \\
+									Since Left already has a winning strategy from this decision tree,
+									there's no reason for them to try this way since they're
+									playing optimally.
+							\end{itemize}
+					\end{itemize}
+
+				\item $FxFxTxT \xrightarrow{L}FxFxTTx...$ \\
+					Since Left already has a winning strategy from this decision tree,
+					there's no reason for them to try this way since they're playing
+					optimally.
+			\end{itemize}
+			In every case where Left chooses the winning move (plays optimally), Right
+			eventually has no moves, so Left wins.
+	\end{enumerate}
+\end{document}
