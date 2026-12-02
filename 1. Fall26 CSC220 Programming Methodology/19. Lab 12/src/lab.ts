@@ -21,6 +21,15 @@ import { Expression } from "../include/parser.js";
  */
 
 export function needParens(e: Expression): boolean {
-  // TODO: Implement this function
-  return false; // Replace this with your code
+  if (e.kind === "number") return false;
+  const as = isAddSub(e.operator);
+  let leftNeedsParens = false;
+  if (e.left.kind === "operator") leftNeedsParens = needParens(e.left) || (isAddSub(e.left.operator) && !as);
+  let rightNeedsParens = false;
+  if (e.right.kind === "operator") rightNeedsParens = needParens(e.right) || isAddSub(e.right.operator) || !as;
+  return leftNeedsParens || rightNeedsParens;
+}
+
+function isAddSub(op: string): boolean {
+  return op === "+" || op === "-";
 }
